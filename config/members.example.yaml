@@ -1,0 +1,26 @@
+default_currency: CNY
+
+members:
+  husband:
+    display_name: "爸爸"
+    default_asset_account: "Assets:Husband:WeChat"
+    aliases:
+      微信: "Assets:Husband:WeChat"
+      支付宝: "Assets:Husband:Alipay"
+      招行: "Liabilities:Husband:CMB"
+    identities:
+      - { platform: "telegram", client_id: "tg_main", sender_id: "123456789" }
+      # QQ Bot API v2 OpenID from an inbound C2C/group/guild event (not a QQ number).
+      - { platform: "qqbot", client_id: "qq_family", sender_id: "REPLACE_WITH_QQ_OPENID" }
+      - { platform: "cli_mock", client_id: "local", sender_id: "husband" }
+
+  wife:
+    display_name: "妈妈"
+    default_asset_account: "Assets:Wife:WeChat"
+    aliases:
+      微信: "Assets:Wife:WeChat"
+      支付宝: "Assets:Wife:Alipay"
+    identities:
+      - { platform: "wecom", client_id: "wecom_family", sender_id: "WangSi" }
+      - { platform: "weixin_ilink", client_id: "ilink_wife", sender_id: "wxid_xxx" }
+      - { platform: "cli_mock", client_id: "local", sender_id: "wife" }

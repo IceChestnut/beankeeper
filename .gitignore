@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+
+# Real runtime data and secrets (anchored: do not ignore src/beankeeper/ledger/)
+/data/
+/ledger/
+config/settings.yaml
+config/members.yaml
+.env
+.env.*
+
+# Local test / editor noise
+.coverage
+htmlcov/
+.idea/
+.vscode/

@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "beankeeper"
+version = "0.1.0"
+description = "Deterministic-first, LLM-bounded family Beancount bookkeeping harness"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Beankeeper" }]
+dependencies = [
+  "beancount>=3.0,<4",
+  "beanquery>=0.1,<1",
+  "pydantic>=2.7,<3",
+  "PyYAML>=6.0,<7",
+  "openai>=1.40,<3",
+  "fastapi>=0.111,<1",
+  "uvicorn>=0.30,<1",
+  "httpx>=0.27,<1",
+  "websockets>=13,<17",
+  "filelock>=3.15,<4",
+  "Pillow>=10.4,<13",
+  "cryptography>=42,<47",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2,<9",
+  "pytest-asyncio>=0.23,<1",
+]
+slack = ["slack-sdk>=3.31,<4"]
+
+[project.scripts]
+beankeeper = "beankeeper.main:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/beankeeper"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"prompts" = "beankeeper/prompts"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = [
+  "ignore::DeprecationWarning:beancount.*",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

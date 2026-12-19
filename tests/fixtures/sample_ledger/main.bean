@@ -1,0 +1,6 @@
+option "operating_currency" "CNY"
+option "title" "Beankeeper test ledger"
+
+include "accounts.bean"
+include "transactions/index.bean"
+

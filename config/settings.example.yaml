@@ -1,0 +1,96 @@
+# Copy to config/settings.yaml. Paths are resolved relative to this file.
+app:
+  data_dir: "../data"
+  trace_dir: "../data/traces"
+  sqlite_path: "../data/beankeeper.db"
+  timezone: "Asia/Shanghai"
+  members_file: "members.yaml"
+
+ledger:
+  root: "../ledger"
+  main_file: "main.bean"
+  transactions_dir: "transactions"
+  index_file: "transactions/index.bean"
+  currency: "CNY"
+  max_future_days: 1
+  git:
+    enabled: true
+    auto_commit: true
+    author_name: "Beankeeper"
+    author_email: "beankeeper@localhost"
+
+llm:
+  base_url: "${OPENAI_BASE_URL:-https://api.openai.com/v1}"
+  api_key: "${OPENAI_API_KEY}"
+  model: "${OPENAI_MODEL:-gpt-4o-mini}"
+  vision_model: "${OPENAI_VISION_MODEL:-}"
+  temperature: 0.1
+  request_timeout: 45.0
+  max_retries: 1
+  structured_mode: "json_schema"   # json_schema | json_object
+
+budgets:
+  record_max_repair_attempts: 1
+  query_max_turns: 3
+  query_max_tool_calls: 5
+  query_max_tokens: 8000
+  query_tool_timeout: 5.0
+  query_deadline: 30.0
+  max_rows: 20
+
+dedup:
+  window_minutes: 10
+
+pending:
+  ttl_minutes: 15
+
+webhook:
+  host: "127.0.0.1"
+  port: 8080
+
+adapters:
+  - type: "cli_mock"
+    client_id: "local"
+    enabled: true
+
+  - type: "telegram"
+    client_id: "tg_main"
+    enabled: false
+    token: "${TELEGRAM_BOT_TOKEN}"
+    poll_timeout: 25
+    max_image_bytes: 5242880
+
+  - type: "slack"
+    client_id: "slack_family"
+    enabled: false
+    app_token: "${SLACK_APP_TOKEN}"
+    bot_token: "${SLACK_BOT_TOKEN}"
+
+  # Official QQ Bot API v2 (Hermes Agent's "qqbot" platform protocol).
+  # Register at https://q.qq.com, enable C2C / group AT / guild intents, and
+  # map the sender's OpenID (not the QQ number) in members.yaml.
+  - type: "qqbot"
+    client_id: "qq_family"
+    enabled: false
+    app_id: "${QQ_APP_ID}"
+    client_secret: "${QQ_CLIENT_SECRET}"
+    markdown_support: true
+    max_image_bytes: 5242880
+
+  - type: "wecom"
+    client_id: "wecom_family"
+    enabled: false
+    corp_id: "${WECOM_CORP_ID}"
+    agent_id: "${WECOM_AGENT_ID}"
+    secret: "${WECOM_SECRET}"
+    token: "${WECOM_CALLBACK_TOKEN}"
+    encoding_aes_key: "${WECOM_ENCODING_AES_KEY}"
+    webhook_path: "/webhooks/wecom/wecom_family"
+
+  - type: "weixin_ilink"
+    client_id: "ilink_wife"
+    enabled: false
+    base_url: "${WECHAT_ILINK_BASE_URL}"
+    token: "${WECHAT_ILINK_TOKEN}"
+    poll_interval: 2.0
+    max_image_bytes: 5242880
